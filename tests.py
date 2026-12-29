@@ -403,6 +403,19 @@ class LawsTest(BaseTestCase):
 
         self.check_whitespace(REPORTERS)
 
+    def test_long_dash_in_section(self):
+        """A long dash is part of a section only after a letter. After a digit
+        it usually means a range."""
+        section = re.compile(
+            recursive_substitute("$law_section", REGEX_VARIABLES)
+        )
+        for text in ("2000e-5", "2000e–5", "2000e—5", "300aa–11", "1320a–7b"):
+            with self.subTest(text=text):
+                self.assertTrue(section.fullmatch(text))
+        for text in ("101–105", "78j–the", "78j–", "1983—1985"):
+            with self.subTest(text=text):
+                self.assertFalse(section.fullmatch(text))
+
 
 class JournalsTest(BaseTestCase):
     """Tests for journals.json"""
