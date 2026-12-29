@@ -19,7 +19,7 @@
  - Add a PR template with an AI Disclosure section
  - Accept U.S. Code letter suffixes in the `law.section` regex (78j, 2000e-2, 1028A, 1395ww,
    300gg-91, 1749bbb-10c) and add the forms to the U.S.C. and C.F.R. examples (eyecite#146)
- - Accept an en or em dash after a letter in the `law.section` regex, as in "42 U.S.C. § 2000e–5"
+ - Accept an en or em dash after a letter in the `law.section` regex, as in "42 U.S.C. § 2000e–5", unless it may mean a range, as in "§§ 5a–10"
 
 
 ## Current Version

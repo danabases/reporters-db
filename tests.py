@@ -404,15 +404,30 @@ class LawsTest(BaseTestCase):
         self.check_whitespace(REPORTERS)
 
     def test_long_dash_in_section(self):
-        """A long dash is part of a section only after a letter. After a digit
-        it usually means a range."""
+        """A long dash is part of a section only if fewer digits follow it than
+        come before the letter. Otherwise it may mean a range."""
         section = re.compile(
             recursive_substitute("$law_section", REGEX_VARIABLES)
         )
-        for text in ("2000e-5", "2000e–5", "2000e—5", "300aa–11", "1320a–7b"):
+        for text in (
+            "2000e-5",
+            "2000e–5",
+            "2000e—5",
+            "300aa–11",
+            "1320a–7b",
+            "1395w–104",
+            "78u–4",
+        ):
             with self.subTest(text=text):
                 self.assertTrue(section.fullmatch(text))
-        for text in ("101–105", "78j–the", "78j–", "1983—1985"):
+        for text in (
+            "101–105",
+            "1983—1985",
+            "78j–",
+            "5a–10",
+            "10a–20",
+            "78a–78kk",
+        ):
             with self.subTest(text=text):
                 self.assertFalse(section.fullmatch(text))
 
